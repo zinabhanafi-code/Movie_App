@@ -1,13 +1,405 @@
-body {
+
+/* ===== GLOBAL ===== */
+
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+  background: #1c2738;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #facc15;
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #facc15;
+}
+
+/* ===== HOME & MOVIES ===== */
+
+.home,
+.movies-page {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 40px 25px;
+  min-height: 70vh;
+}
+
+.home h1,
+.movies-page h1 {
+  text-align: center;
+  color: #facc15;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+/* ===== SEARCH ===== */
+
+.search-form {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto 40px;
+  display: flex;
+  gap: 12px;
+  padding: 7px;
+  background: #1c2738;
+  border: 1px solid #374151;
+  border-radius: 12px;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.search-form input::placeholder {
+  color: #9ca3af;
+}
+
+.search-form button {
+  padding: 14px 28px;
+  background: #facc15;
+  color: #111827;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-form button:hover {
+  background: #eab308;
+  transform: scale(1.03);
+}
+
+/* ===== MOVIE GRID ===== */
+
+.movies-container {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* ===== MOVIE CARD ===== */
+
+.movie-card {
+  background: #1c2738;
+  border: 1px solid #303c50;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  border-color: #facc15;
+}
+
+/* IMAGE */
+
+.movie-card img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  background: #0b1220;
+}
+
+.movie-card-info {
+  padding: 14px 10px;
+}
+
+.movie-card-info h3 {
+  font-size: 14px;
+  min-height: 35px;
+  margin-bottom: 10px;
+}
+
+.movie-card-info p {
+  color: #facc15;
+  margin-bottom: 13px;
+}
+
+.movie-card-info a {
+  display: inline-block;
+  background: #facc15;
+  color: #111827;
+  padding: 9px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ===== DETAILS ===== */
+
+.details-page {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.details-card {
+  display: flex;
+  gap: 30px;
+  background: #1c2738;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.details-card img {
+  width: 260px;
+  height: 380px;
+  object-fit: contain;
+  background: #0b1220;
+  border-radius: 10px;
+}
+
+.movie-info {
+  flex: 1;
+}
+
+.movie-info h1 {
+  color: #facc15;
+  margin-bottom: 20px;
+}
+
+.movie-info p {
+  color: #d1d5db;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+/* ===== ABOUT ===== */
+
+.about-page {
+  max-width: 900px;
+  margin: auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.about-page h1 {
+  color: #facc15;
+  margin-bottom: 25px;
+}
+
+.about-page p {
+  line-height: 1.8;
+  color: #d1d5db;
+}
+
+.technologies {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.technologies span {
+  background: #1c2738;
+  color: #facc15;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+/* ===== LOADING / ERROR ===== */
+
+.loading,
+.error {
+  text-align: center;
+  padding: 25px;
+}
+
+.loading {
+  color: #facc15;
+}
+
+.error {
+  color: #ff6464;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+  background: #1c2738;
+  text-align: center;
+  padding: 22px;
+  color: #9ca3af;
+  margin-top: 30px;
+}
+
+/* ===== TABLET ===== */
+
+@media (max-width: 1000px) {
+  .movies-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .movie-card img {
+    height: 230px;
+  }
+}
+
+/* ===== SMALL TABLET ===== */
+
+@media (max-width: 750px) {
+  .movies-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .movie-card img {
+    height: 210px;
+  }
+
+  .details-card img {
+    width: 200px;
+    height: 300px;
+  }
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 500px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .home,
+  .movies-page {
+    padding: 25px 12px;
+  }
+
+  .home h1,
+  .movies-page h1 {
+    font-size: 25px;
+  }
+
+  .movies-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .movie-card img {
+    height: 190px;
+  }
+
+  .movie-card-info {
+    padding: 10px 5px;
+  }
+
+  .movie-card-info h3 {
+    font-size: 12px;
+  }
+
+  .search-form {
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .search-form input {
+    font-size: 13px;
+    padding: 12px 8px;
+  }
+
+  .search-form button {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .details-card {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .details-card img {
+    width: 200px;
+    height: 290px;
+  }
+}
+/* ABOUT PAGE */
+
+.about-page {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 40px;
+  background-color: #1c2738;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.about-page h1 {
+  color: #facc15;
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.about-page p {
+  color: #e5e7eb;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .about-page {
+    margin: 30px 15px;
+    padding: 25px 18px;
+  }
+
+  .about-page h1 {
+    font-size: 25px;
+  }
+
+  .about-page p {
+    font-size: 15px;
+  }
 }
