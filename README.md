@@ -23,7 +23,7 @@ Les utilisateurs peuvent rechercher des films et consulter leurs détails.
 
 1. Cloner le projet :
 
-   git clone URL_DU_REPOSITORY
+   git clone https://github.com/zinabhanafi-code/Movie_App.git
 
 2. Accéder au dossier du projet :
 
@@ -45,7 +45,7 @@ Les utilisateurs peuvent rechercher des films et consulter leurs détails.
 
 ## Démo en ligne
 
-Lien du projet : VOTRE_LIEN_VERCEL
+Lien du projet : https://movie-app-ew8b.vercel.app
 
 ## Auteur
 Projet réalisé dans le cadre de l'apprentissage de React JS.
